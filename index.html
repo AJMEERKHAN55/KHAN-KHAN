@@ -1,0 +1,3010 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050816">
+
+<title>Ajmeer Khan Hacker King - Paper Studio</title>
+
+<style>
+
+/* =========================================================
+   BASIC
+========================================================= */
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    min-height:100vh;
+    font-family:Arial,"Noto Nastaliq Urdu",sans-serif;
+    color:#fff;
+
+    background:
+        radial-gradient(
+            circle at 5% 5%,
+            #243b80 0%,
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 95% 95%,
+            #64145d 0%,
+            transparent 30%
+        ),
+        #030712;
+}
+
+.app{
+    width:min(1200px,94%);
+    margin:auto;
+    padding-bottom:50px;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.header{
+    text-align:center;
+    padding:30px 10px 24px;
+}
+
+.logo{
+    font-size:clamp(24px,6vw,44px);
+    font-weight:1000;
+
+    background:
+        linear-gradient(
+            90deg,
+            #00eaff,
+            #7c3aed,
+            #ff2d95,
+            #00eaff
+        );
+
+    background-size:300%;
+
+    -webkit-background-clip:text;
+    background-clip:text;
+
+    color:transparent;
+
+    animation:logoMove 5s linear infinite;
+}
+
+@keyframes logoMove{
+    to{
+        background-position:300%;
+    }
+}
+
+.subtitle{
+    margin-top:8px;
+    color:#94a3b8;
+    font-size:13px;
+}
+
+
+/* =========================================================
+   MAIN PANEL
+========================================================= */
+
+.panel{
+    background:rgba(7,13,28,.94);
+
+    border:1px solid
+        rgba(255,255,255,.09);
+
+    border-radius:25px;
+
+    padding:18px;
+
+    box-shadow:
+        0 30px 90px
+        rgba(0,0,0,.45);
+
+    backdrop-filter:blur(15px);
+}
+
+
+/* =========================================================
+   TEXT INPUT
+========================================================= */
+
+textarea{
+    width:100%;
+
+    min-height:170px;
+
+    resize:vertical;
+
+    padding:18px;
+
+    border-radius:18px;
+
+    border:1px solid #263653;
+
+    outline:none;
+
+    background:#030914;
+
+    color:#fff;
+
+    font-size:18px;
+
+    line-height:1.8;
+}
+
+textarea:focus{
+    border-color:#00eaff;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(0,234,255,.08);
+}
+
+
+/* =========================================================
+   TOP TOOLS
+========================================================= */
+
+.topTools{
+    display:flex;
+    flex-wrap:wrap;
+    gap:9px;
+    margin-top:12px;
+}
+
+.tool{
+    border:1px solid #263653;
+
+    background:#101b2e;
+
+    color:#fff;
+
+    border-radius:12px;
+
+    padding:11px 15px;
+
+    font-weight:800;
+
+    cursor:pointer;
+}
+
+.tool:hover{
+    border-color:#00eaff;
+}
+
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+.sectionTitle{
+    margin-top:25px;
+
+    margin-bottom:15px;
+
+    font-size:20px;
+
+    font-weight:900;
+}
+
+
+/* =========================================================
+   PAPER GRID
+========================================================= */
+
+.paperGrid{
+    display:grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap:20px;
+}
+
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.paperCard{
+    background:#07101e;
+
+    border:1px solid #1d2d46;
+
+    border-radius:20px;
+
+    padding:11px;
+
+    overflow:hidden;
+
+    transition:.2s;
+}
+
+.paperCard:hover{
+    border-color:#3b587e;
+
+    transform:translateY(-2px);
+}
+
+.paperName{
+    color:#dbeafe;
+
+    font-size:13px;
+
+    font-weight:900;
+
+    padding:10px 5px;
+}
+
+
+/* =========================================================
+   PAPER BASE
+========================================================= */
+
+.paper{
+    width:100%;
+
+    aspect-ratio:
+        1 / 1.414;
+
+    position:relative;
+
+    overflow:hidden;
+
+    border-radius:5px;
+
+    padding:
+        12% 8% 10% 14%;
+
+    color:#111;
+
+    display:block;
+
+    box-shadow:
+        0 12px 35px
+        rgba(0,0,0,.25);
+}
+
+
+/* =========================================================
+   TEXT ON PAPER
+========================================================= */
+
+.paperText{
+
+    position:relative;
+
+    z-index:5;
+
+    width:100%;
+
+    color:#172033;
+
+    font-family:
+        Arial,
+        sans-serif;
+
+    font-size:
+        clamp(13px,2vw,22px);
+
+    font-weight:600;
+
+    line-height:1.75;
+
+    text-align:left;
+
+    white-space:pre-wrap;
+
+    word-break:normal;
+
+    overflow-wrap:break-word;
+
+}
+
+
+/* =========================================================
+   01 SCHOOL NOTEBOOK
+========================================================= */
+
+.paper-school{
+
+    background:#ffffff;
+
+}
+
+.paper-school::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        repeating-linear-gradient(
+            to bottom,
+
+            transparent 0px,
+            transparent 37px,
+
+            #9fc9ed 38px,
+            #9fc9ed 39px
+        );
+
+    z-index:1;
+
+}
+
+.paper-school::after{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    bottom:0;
+
+    left:10%;
+
+    width:2px;
+
+    background:#ef7777;
+
+    z-index:2;
+}
+
+
+/* =========================================================
+   02 DOUBLE RULE
+========================================================= */
+
+.paper-double{
+
+    background:#fffef9;
+
+}
+
+.paper-double::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        repeating-linear-gradient(
+            to bottom,
+
+            transparent 0px,
+            transparent 35px,
+
+            #c8b99c 36px,
+            #c8b99c 37px,
+
+            transparent 38px,
+            transparent 41px,
+
+            #e4d8c0 42px,
+            #e4d8c0 43px
+        );
+
+    z-index:1;
+}
+
+.paper-double::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:10%;
+
+    top:0;
+
+    bottom:0;
+
+    width:2px;
+
+    background:#d98a8a;
+
+    z-index:2;
+}
+
+
+/* =========================================================
+   03 BLUE RULED
+========================================================= */
+
+.paper-blue{
+
+    background:#f8fbff;
+
+}
+
+.paper-blue::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        repeating-linear-gradient(
+            to bottom,
+
+            transparent 0px,
+            transparent 31px,
+
+            #8dbce9 32px,
+            #8dbce9 33px
+        );
+
+    z-index:1;
+}
+
+.paper-blue::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:12%;
+
+    top:0;
+
+    bottom:0;
+
+    width:2px;
+
+    background:#f87171;
+
+    z-index:2;
+}
+
+
+/* =========================================================
+   04 COLLEGE RULE
+========================================================= */
+
+.paper-college{
+
+    background:#fff;
+
+}
+
+.paper-college::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        repeating-linear-gradient(
+            to bottom,
+
+            transparent 0px,
+            transparent 27px,
+
+            #b6c7d8 28px,
+            #b6c7d8 29px
+        );
+
+    z-index:1;
+}
+
+.paper-college::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:14%;
+
+    top:0;
+
+    bottom:0;
+
+    width:1px;
+
+    background:#e66;
+
+    z-index:2;
+}
+
+
+/* =========================================================
+   05 GRID PAPER
+========================================================= */
+
+.paper-gridpaper{
+
+    background:#fbfdff;
+
+}
+
+.paper-gridpaper::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background-image:
+
+        linear-gradient(
+            #bdd7ee 1px,
+            transparent 1px
+        ),
+
+        linear-gradient(
+            90deg,
+            #bdd7ee 1px,
+            transparent 1px
+        );
+
+    background-size:
+        28px 28px;
+
+    z-index:1;
+}
+
+
+/* =========================================================
+   06 SMALL GRID
+========================================================= */
+
+.paper-smallgrid{
+
+    background:#fff;
+
+}
+
+.paper-smallgrid::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background-image:
+
+        linear-gradient(
+            #d6dee8 1px,
+            transparent 1px
+        ),
+
+        linear-gradient(
+            90deg,
+            #d6dee8 1px,
+            transparent 1px
+        );
+
+    background-size:
+        20px 20px;
+
+    z-index:1;
+}
+
+
+/* =========================================================
+   07 DOT GRID
+========================================================= */
+
+.paper-dot{
+
+    background:#fff;
+
+}
+
+.paper-dot::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background-image:
+
+        radial-gradient(
+            #94a3b8 1px,
+            transparent 1px
+        );
+
+    background-size:
+        24px 24px;
+
+    z-index:1;
+}
+
+
+/* =========================================================
+   08 VINTAGE
+========================================================= */
+
+.paper-vintage{
+
+    background:#f5edda;
+
+}
+
+.paper-vintage::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        repeating-linear-gradient(
+            to bottom,
+
+            transparent 0px,
+            transparent 34px,
+
+            rgba(117,84,42,.22) 35px,
+            rgba(117,84,42,.22) 36px
+        );
+
+    z-index:1;
+}
+
+.paper-vintage::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:10%;
+
+    top:0;
+
+    bottom:0;
+
+    width:2px;
+
+    background:#b45309;
+
+    z-index:2;
+}
+
+
+/* =========================================================
+   09 DARK NOTEBOOK
+========================================================= */
+
+.paper-dark{
+
+    background:#09111e;
+
+}
+
+.paper-dark::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        repeating-linear-gradient(
+            to bottom,
+
+            transparent 0px,
+            transparent 38px,
+
+            rgba(0,234,255,.24) 39px,
+            rgba(0,234,255,.24) 40px
+        );
+
+    z-index:1;
+}
+
+.paper-dark::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:11%;
+
+    top:0;
+
+    bottom:0;
+
+    width:2px;
+
+    background:#ef4444;
+
+    z-index:2;
+}
+
+.paper-dark .paperText{
+
+    color:#dffcff;
+
+}
+
+
+/* =========================================================
+   10 ROYAL
+========================================================= */
+
+.paper-royal{
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff,
+            #f5e8ff
+        );
+
+}
+
+.paper-royal::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        repeating-linear-gradient(
+            to bottom,
+
+            transparent 0px,
+            transparent 40px,
+
+            rgba(126,34,206,.25) 41px,
+            rgba(126,34,206,.25) 42px
+        );
+
+    z-index:1;
+}
+
+.paper-royal::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:20px;
+
+    border:
+        2px solid
+        rgba(126,34,206,.3);
+
+    z-index:2;
+}
+
+.paper-royal .paperText{
+
+    color:#581c87;
+
+}
+
+
+/* =========================================================
+   11 LEGAL PAPER
+========================================================= */
+
+.paper-legal{
+
+    background:#fff;
+
+}
+
+.paper-legal::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        repeating-linear-gradient(
+            to bottom,
+
+            transparent 0px,
+            transparent 44px,
+
+            #c7d2df 45px,
+            #c7d2df 46px
+        );
+
+    z-index:1;
+}
+
+.paper-legal::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:13%;
+
+    top:0;
+
+    bottom:0;
+
+    width:1px;
+
+    background:#ef4444;
+
+    z-index:2;
+}
+
+
+/* =========================================================
+   12 MINIMAL
+========================================================= */
+
+.paper-minimal{
+
+    background:#ffffff;
+
+}
+
+.paper-minimal::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:8%;
+
+    right:8%;
+
+    top:15%;
+
+    height:1px;
+
+    background:#cbd5e1;
+
+    box-shadow:
+
+        0 70px #cbd5e1,
+        0 140px #cbd5e1,
+        0 210px #cbd5e1,
+        0 280px #cbd5e1,
+        0 350px #cbd5e1,
+        0 420px #cbd5e1,
+        0 490px #cbd5e1,
+        0 560px #cbd5e1,
+        0 630px #cbd5e1,
+        0 700px #cbd5e1;
+
+    z-index:1;
+}
+
+
+/* =========================================================
+   ACTIONS
+========================================================= */
+
+.paperActions{
+
+    display:grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap:8px;
+
+    margin-top:9px;
+}
+
+.paperButton{
+
+    padding:12px 7px;
+
+    border-radius:12px;
+
+    border:1px solid #263653;
+
+    color:#fff;
+
+    cursor:pointer;
+
+    font-size:12px;
+
+    font-weight:900;
+
+    transition:.2s;
+}
+
+.paperButton:hover{
+
+    transform:translateY(-1px);
+
+}
+
+.download{
+
+    background:
+        linear-gradient(
+            135deg,
+            #075985,
+            #2563eb
+        );
+}
+
+.share{
+
+    background:
+        linear-gradient(
+            135deg,
+            #166534,
+            #16a34a
+        );
+}
+
+
+/* =========================================================
+   INFO
+========================================================= */
+
+.info{
+
+    margin-top:22px;
+
+    padding:15px;
+
+    border-radius:15px;
+
+    border:1px solid #17263c;
+
+    background:#070e1b;
+
+    color:#8190a6;
+
+    font-size:12px;
+
+    line-height:1.8;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.footer{
+
+    text-align:center;
+
+    color:#536174;
+
+    font-size:11px;
+
+    padding:25px 0;
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+.toast{
+
+    position:fixed;
+
+    left:50%;
+
+    bottom:25px;
+
+    transform:
+        translate(-50%,20px);
+
+    opacity:0;
+
+    pointer-events:none;
+
+    z-index:9999;
+
+    padding:12px 18px;
+
+    border-radius:13px;
+
+    background:#111827;
+
+    border:1px solid #00eaff;
+
+    color:#fff;
+
+    font-size:13px;
+
+    font-weight:800;
+
+    transition:.25s;
+}
+
+.toast.show{
+
+    opacity:1;
+
+    transform:
+        translate(-50%,0);
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:700px){
+
+    .paperGrid{
+        grid-template-columns:1fr;
+    }
+
+    .paper{
+        aspect-ratio:1 / 1.414;
+    }
+
+    .paperText{
+        font-size:17px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="app">
+
+
+<!-- =======================================================
+     HEADER
+======================================================= -->
+
+<header class="header">
+
+    <div class="logo">
+        👑 AJMEER KHAN HACKER KING
+    </div>
+
+    <div class="subtitle">
+        Premium Paper & Writing Studio
+    </div>
+
+</header>
+
+
+<!-- =======================================================
+     MAIN
+======================================================= -->
+
+<div class="panel">
+
+
+    <!-- TEXT -->
+
+    <textarea
+        id="textInput"
+        maxlength="5000"
+        placeholder="یہاں اپنا text لکھیں...">یہاں اپنا text لکھیں۔</textarea>
+
+
+    <!-- TOOLS -->
+
+    <div class="topTools">
+
+        <button
+            class="tool"
+            onclick="clearText()">
+
+            🗑️ Clear
+
+        </button>
+
+        <button
+            class="tool"
+            onclick="sampleText()">
+
+            ✨ Sample
+
+        </button>
+
+        <button
+            class="tool"
+            onclick="copyText()">
+
+            📋 Copy Text
+
+        </button>
+
+    </div>
+
+
+    <!-- PAPER TITLE -->
+
+    <div class="sectionTitle">
+
+        📚 مختلف Paper Designs
+
+    </div>
+
+
+    <!-- ===================================================
+         PAPER GRID
+    =================================================== -->
+
+    <div class="paperGrid">
+
+
+        <!-- 1 -->
+
+        <div class="paperCard">
+
+            <div class="paperName">
+                📘 School Notebook
+            </div>
+
+            <div
+                class="paper paper-school"
+                id="paper-school">
+
+                <div class="paperText preview">
+                </div>
+
+            </div>
+
+            <div class="paperActions">
+
+                <button
+                    class="paperButton download"
+                    onclick="
+                    downloadPaper(
+                        'paper-school',
+                        'School-Notebook'
+                    )">
+
+                    ⬇️ Download
+
+                </button>
+
+                <button
+                    class="paperButton share"
+                    onclick="
+                    sharePaper(
+                        'paper-school',
+                        'School-Notebook'
+                    )">
+
+                    📤 Share
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- 2 -->
+
+        <div class="paperCard">
+
+            <div class="paperName">
+                📒 Double Rule Register
+            </div>
+
+            <div
+                class="paper paper-double"
+                id="paper-double">
+
+                <div class="paperText preview">
+                </div>
+
+            </div>
+
+            <div class="paperActions">
+
+                <button
+                    class="paperButton download"
+                    onclick="
+                    downloadPaper(
+                        'paper-double',
+                        'Double-Rule'
+                    )">
+
+                    ⬇️ Download
+
+                </button>
+
+                <button
+                    class="paperButton share"
+                    onclick="
+                    sharePaper(
+                        'paper-double',
+                        'Double-Rule'
+                    )">
+
+                    📤 Share
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- 3 -->
+
+        <div class="paperCard">
+
+            <div class="paperName">
+                📝 Blue School Paper
+            </div>
+
+            <div
+                class="paper paper-blue"
+                id="paper-blue">
+
+                <div class="paperText preview">
+                </div>
+
+            </div>
+
+            <div class="paperActions">
+
+                <button
+                    class="paperButton download"
+                    onclick="
+                    downloadPaper(
+                        'paper-blue',
+                        'Blue-School'
+                    )">
+
+                    ⬇️ Download
+
+                </button>
+
+                <button
+                    class="paperButton share"
+                    onclick="
+                    sharePaper(
+                        'paper-blue',
+                        'Blue-School'
+                    )">
+
+                    📤 Share
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- 4 -->
+
+        <div class="paperCard">
+
+            <div class="paperName">
+                📓 College Rule
+            </div>
+
+            <div
+                class="paper paper-college"
+                id="paper-college">
+
+                <div class="paperText preview">
+                </div>
+
+            </div>
+
+            <div class="paperActions">
+
+                <button
+                    class="paperButton download"
+                    onclick="
+                    downloadPaper(
+                        'paper-college',
+                        'College-Rule'
+                    )">
+
+                    ⬇️ Download
+
+                </button>
+
+                <button
+                    class="paperButton share"
+                    onclick="
+                    sharePaper(
+                        'paper-college',
+                        'College-Rule'
+                    )">
+
+                    📤 Share
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- 5 -->
+
+        <div class="paperCard">
+
+            <div class="paperName">
+                📐 Large Grid
+            </div>
+
+            <div
+                class="paper paper-gridpaper"
+                id="paper-gridpaper">
+
+                <div class="paperText preview">
+                </div>
+
+            </div>
+
+            <div class="paperActions">
+
+                <button
+                    class="paperButton download"
+                    onclick="
+                    downloadPaper(
+                        'paper-gridpaper',
+                        'Large-Grid'
+                    )">
+
+                    ⬇️ Download
+
+                </button>
+
+                <button
+                    class="paperButton share"
+                    onclick="
+                    sharePaper(
+                        'paper-gridpaper',
+                        'Large-Grid'
+                    )">
+
+                    📤 Share
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- 6 -->
+
+        <div class="paperCard">
+
+            <div class="paperName">
+                🔲 Small Grid
+            </div>
+
+            <div
+                class="paper paper-smallgrid"
+                id="paper-smallgrid">
+
+                <div class="paperText preview">
+                </div>
+
+            </div>
+
+            <div class="paperActions">
+
+                <button
+                    class="paperButton download"
+                    onclick="
+                    downloadPaper(
+                        'paper-smallgrid',
+                        'Small-Grid'
+                    )">
+
+                    ⬇️ Download
+
+                </button>
+
+                <button
+                    class="paperButton share"
+                    onclick="
+                    sharePaper(
+                        'paper-smallgrid',
+                        'Small-Grid'
+                    )">
+
+                    📤 Share
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- 7 -->
+
+        <div class="paperCard">
+
+            <div class="paperName">
+                ⚪ Dot Grid
+            </div>
+
+            <div
+                class="paper paper-dot"
+                id="paper-dot">
+
+                <div class="paperText preview">
+                </div>
+
+            </div>
+
+            <div class="paperActions">
+
+                <button
+                    class="paperButton download"
+                    onclick="
+                    downloadPaper(
+                        'paper-dot',
+                        'Dot-Grid'
+                    )">
+
+                    ⬇️ Download
+
+                </button>
+
+                <button
+                    class="paperButton share"
+                    onclick="
+                    sharePaper(
+                        'paper-dot',
+                        'Dot-Grid'
+                    )">
+
+                    📤 Share
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- 8 -->
+
+        <div class="paperCard">
+
+            <div class="paperName">
+                📜 Vintage
+            </div>
+
+            <div
+                class="paper paper-vintage"
+                id="paper-vintage">
+
+                <div class="paperText preview">
+                </div>
+
+            </div>
+
+            <div class="paperActions">
+
+                <button
+                    class="paperButton download"
+                    onclick="
+                    downloadPaper(
+                        'paper-vintage',
+                        'Vintage'
+                    )">
+
+                    ⬇️ Download
+
+                </button>
+
+                <button
+                    class="paperButton share"
+                    onclick="
+                    sharePaper(
+                        'paper-vintage',
+                        'Vintage'
+                    )">
+
+                    📤 Share
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- 9 -->
+
+        <div class="paperCard">
+
+            <div class="paperName">
+                🌑 Dark Notebook
+            </div>
+
+            <div
+                class="paper paper-dark"
+                id="paper-dark">
+
+                <div class="paperText preview">
+                </div>
+
+            </div>
+
+            <div class="paperActions">
+
+                <button
+                    class="paperButton download"
+                    onclick="
+                    downloadPaper(
+                        'paper-dark',
+                        'Dark-Notebook'
+                    )">
+
+                    ⬇️ Download
+
+                </button>
+
+                <button
+                    class="paperButton share"
+                    onclick="
+                    sharePaper(
+                        'paper-dark',
+                        'Dark-Notebook'
+                    )">
+
+                    📤 Share
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- 10 -->
+
+        <div class="paperCard">
+
+            <div class="paperName">
+                💜 Royal
+            </div>
+
+            <div
+                class="paper paper-royal"
+                id="paper-royal">
+
+                <div class="paperText preview">
+                </div>
+
+            </div>
+
+            <div class="paperActions">
+
+                <button
+                    class="paperButton download"
+                    onclick="
+                    downloadPaper(
+                        'paper-royal',
+                        'Royal'
+                    )">
+
+                    ⬇️ Download
+
+                </button>
+
+                <button
+                    class="paperButton share"
+                    onclick="
+                    sharePaper(
+                        'paper-royal',
+                        'Royal'
+                    )">
+
+                    📤 Share
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- 11 -->
+
+        <div class="paperCard">
+
+            <div class="paperName">
+                📄 Legal Ruled
+            </div>
+
+            <div
+                class="paper paper-legal"
+                id="paper-legal">
+
+                <div class="paperText preview">
+                </div>
+
+            </div>
+
+            <div class="paperActions">
+
+                <button
+                    class="paperButton download"
+                    onclick="
+                    downloadPaper(
+                        'paper-legal',
+                        'Legal-Ruled'
+                    )">
+
+                    ⬇️ Download
+
+                </button>
+
+                <button
+                    class="paperButton share"
+                    onclick="
+                    sharePaper(
+                        'paper-legal',
+                        'Legal-Ruled'
+                    )">
+
+                    📤 Share
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- 12 -->
+
+        <div class="paperCard">
+
+            <div class="paperName">
+                ✨ Minimal
+            </div>
+
+            <div
+                class="paper paper-minimal"
+                id="paper-minimal">
+
+                <div class="paperText preview">
+                </div>
+
+            </div>
+
+            <div class="paperActions">
+
+                <button
+                    class="paperButton download"
+                    onclick="
+                    downloadPaper(
+                        'paper-minimal',
+                        'Minimal'
+                    )">
+
+                    ⬇️ Download
+
+                </button>
+
+                <button
+                    class="paperButton share"
+                    onclick="
+                    sharePaper(
+                        'paper-minimal',
+                        'Minimal'
+                    )">
+
+                    📤 Share
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- INFO -->
+
+    <div class="info">
+
+        <b>✍️ Writing Preview:</b><br>
+
+        ہر paper پر text سیدھی writing position میں
+        رکھا گیا ہے۔ Text اپنی لائنوں کے حساب سے
+        خود wrap ہوگا، اس لیے random اوپر، نیچے یا
+        الٹا نہیں جائے گا۔
+
+        <br><br>
+
+        <b>📥 Download:</b><br>
+
+        ہر paper کا اپنا Download button ہے۔
+        Button دبانے سے اسی design کا PNG image
+        browser میں تیار ہو کر download ہوگا۔
+
+        <br><br>
+
+        <b>📤 Share:</b><br>
+
+        Mobile browser میں support ہونے کی صورت میں
+        اسی paper کی image براہِ راست Share menu میں
+        بھیجی جائے گی۔
+
+    </div>
+
+</div>
+
+
+<div class="footer">
+
+    © 2026 Ajmeer Khan Hacker King
+    <br>
+    Premium Paper Studio
+
+</div>
+
+</div>
+
+
+<div
+    class="toast"
+    id="toast">
+</div>
+
+
+<script>
+
+/* =========================================================
+   AJMEER KHAN HACKER KING
+========================================================= */
+
+const textInput =
+    document.getElementById(
+        "textInput"
+    );
+
+
+/* =========================================================
+   LIVE PREVIEW
+========================================================= */
+
+function updatePreview(){
+
+    const text =
+        textInput.value ||
+        "یہاں اپنا text لکھیں۔";
+
+    document
+        .querySelectorAll(".preview")
+        .forEach(
+            element => {
+
+                element.textContent =
+                    text;
+
+            }
+        );
+}
+
+textInput.addEventListener(
+    "input",
+    updatePreview
+);
+
+updatePreview();
+
+
+/* =========================================================
+   CLEAR
+========================================================= */
+
+function clearText(){
+
+    textInput.value="";
+
+    updatePreview();
+
+    showToast(
+        "🗑️ Text cleared"
+    );
+}
+
+
+/* =========================================================
+   SAMPLE
+========================================================= */
+
+function sampleText(){
+
+    textInput.value =
+`السلام علیکم!
+
+یہ Ajmeer Khan Hacker King
+Paper Studio ہے۔
+
+اپنا text لکھیں اور
+اپنی پسند کا paper منتخب کریں۔`;
+
+    updatePreview();
+
+    showToast(
+        "✨ Sample loaded"
+    );
+}
+
+
+/* =========================================================
+   COPY TEXT
+========================================================= */
+
+async function copyText(){
+
+    const text =
+        textInput.value.trim();
+
+    if(!text){
+
+        showToast(
+            "⚠️ پہلے text لکھیں"
+        );
+
+        return;
+    }
+
+    try{
+
+        await navigator
+            .clipboard
+            .writeText(text);
+
+        showToast(
+            "📋 Text copied"
+        );
+
+    }catch(error){
+
+        const temp =
+            document.createElement(
+                "textarea"
+            );
+
+        temp.value=text;
+
+        document.body.appendChild(
+            temp
+        );
+
+        temp.select();
+
+        document.execCommand(
+            "copy"
+        );
+
+        temp.remove();
+
+        showToast(
+            "📋 Text copied"
+        );
+    }
+}
+
+
+/* =========================================================
+   CREATE HIGH RESOLUTION PAPER
+========================================================= */
+
+function createCanvas(
+    paperId
+){
+
+    const canvas =
+        document.createElement(
+            "canvas"
+        );
+
+    const W=1400;
+    const H=1979;
+
+    canvas.width=W;
+    canvas.height=H;
+
+    const ctx =
+        canvas.getContext("2d");
+
+
+    /* =====================================================
+       BACKGROUND
+    ===================================================== */
+
+    if(paperId==="paper-school"){
+
+        ctx.fillStyle="#ffffff";
+
+    }
+
+    else if(paperId==="paper-double"){
+
+        ctx.fillStyle="#fffef9";
+
+    }
+
+    else if(paperId==="paper-blue"){
+
+        ctx.fillStyle="#f8fbff";
+
+    }
+
+    else if(paperId==="paper-college"){
+
+        ctx.fillStyle="#ffffff";
+
+    }
+
+    else if(paperId==="paper-gridpaper"){
+
+        ctx.fillStyle="#fbfdff";
+
+    }
+
+    else if(paperId==="paper-smallgrid"){
+
+        ctx.fillStyle="#ffffff";
+
+    }
+
+    else if(paperId==="paper-dot"){
+
+        ctx.fillStyle="#ffffff";
+
+    }
+
+    else if(paperId==="paper-vintage"){
+
+        ctx.fillStyle="#f5edda";
+
+    }
+
+    else if(paperId==="paper-dark"){
+
+        ctx.fillStyle="#09111e";
+
+    }
+
+    else if(paperId==="paper-royal"){
+
+        const g =
+            ctx.createLinearGradient(
+                0,0,W,H
+            );
+
+        g.addColorStop(
+            0,
+            "#ffffff"
+        );
+
+        g.addColorStop(
+            1,
+            "#f3e8ff"
+        );
+
+        ctx.fillStyle=g;
+
+    }
+
+    else if(paperId==="paper-legal"){
+
+        ctx.fillStyle="#ffffff";
+
+    }
+
+    else{
+
+        ctx.fillStyle="#ffffff";
+
+    }
+
+    ctx.fillRect(
+        0,0,W,H
+    );
+
+
+    /* =====================================================
+       PAPER LINES
+    ===================================================== */
+
+    if(
+        paperId==="paper-school"
+    ){
+
+        ctx.strokeStyle="#9fc9ed";
+        ctx.lineWidth=2;
+
+        for(
+            let y=105;
+            y<H-70;
+            y+=58
+        ){
+
+            ctx.beginPath();
+
+            ctx.moveTo(
+                80,
+                y
+            );
+
+            ctx.lineTo(
+                W-80,
+                y
+            );
+
+            ctx.stroke();
+        }
+
+        drawMargin(
+            ctx,
+            "#ef7777",
+            140
+        );
+    }
+
+
+    /* DOUBLE */
+
+    else if(
+        paperId==="paper-double"
+    ){
+
+        for(
+            let y=95;
+            y<H-70;
+            y+=64
+        ){
+
+            ctx.strokeStyle="#c8b99c";
+
+            ctx.lineWidth=2;
+
+            ctx.beginPath();
+
+            ctx.moveTo(
+                80,
+                y
+            );
+
+            ctx.lineTo(
+                W-80,
+                y
+            );
+
+            ctx.stroke();
+
+            ctx.strokeStyle="#e5d9c2";
+
+            ctx.beginPath();
+
+            ctx.moveTo(
+                80,
+                y+9
+            );
+
+            ctx.lineTo(
+                W-80,
+                y+9
+            );
+
+            ctx.stroke();
+        }
+
+        drawMargin(
+            ctx,
+            "#d98a8a",
+            140
+        );
+    }
+
+
+    /* BLUE */
+
+    else if(
+        paperId==="paper-blue"
+    ){
+
+        ctx.strokeStyle="#8dbce9";
+
+        ctx.lineWidth=2;
+
+        for(
+            let y=100;
+            y<H-70;
+            y+=50
+        ){
+
+            ctx.beginPath();
+
+            ctx.moveTo(
+                80,
+                y
+            );
+
+            ctx.lineTo(
+                W-80,
+                y
+            );
+
+            ctx.stroke();
+        }
+
+        drawMargin(
+            ctx,
+            "#f87171",
+            160
+        );
+    }
+
+
+    /* COLLEGE */
+
+    else if(
+        paperId==="paper-college"
+    ){
+
+        ctx.strokeStyle="#b6c7d8";
+
+        ctx.lineWidth=2;
+
+        for(
+            let y=100;
+            y<H-70;
+            y+=45
+        ){
+
+            ctx.beginPath();
+
+            ctx.moveTo(
+                80,
+                y
+            );
+
+            ctx.lineTo(
+                W-80,
+                y
+            );
+
+            ctx.stroke();
+        }
+
+        drawMargin(
+            ctx,
+            "#ef4444",
+            190
+        );
+    }
+
+
+    /* LARGE GRID */
+
+    else if(
+        paperId==="paper-gridpaper"
+    ){
+
+        ctx.strokeStyle="#bdd7ee";
+
+        ctx.lineWidth=1.5;
+
+        for(
+            let x=60;
+            x<W;
+            x+=45
+        ){
+
+            ctx.beginPath();
+
+            ctx.moveTo(x,0);
+            ctx.lineTo(x,H);
+
+            ctx.stroke();
+        }
+
+        for(
+            let y=60;
+            y<H;
+            y+=45
+        ){
+
+            ctx.beginPath();
+
+            ctx.moveTo(0,y);
+            ctx.lineTo(W,y);
+
+            ctx.stroke();
+        }
+    }
+
+
+    /* SMALL GRID */
+
+    else if(
+        paperId==="paper-smallgrid"
+    ){
+
+        ctx.strokeStyle="#d6dee8";
+
+        ctx.lineWidth=1;
+
+        for(
+            let x=40;
+            x<W;
+            x+=28
+        ){
+
+            ctx.beginPath();
+
+            ctx.moveTo(x,0);
+            ctx.lineTo(x,H);
+
+            ctx.stroke();
+        }
+
+        for(
+            let y=40;
+            y<H;
+            y+=28
+        ){
+
+            ctx.beginPath();
+
+            ctx.moveTo(0,y);
+            ctx.lineTo(W,y);
+
+            ctx.stroke();
+        }
+    }
+
+
+    /* DOT */
+
+    else if(
+        paperId==="paper-dot"
+    ){
+
+        ctx.fillStyle="#94a3b8";
+
+        for(
+            let x=60;
+            x<W;
+            x+=42
+        ){
+
+            for(
+                let y=60;
+                y<H;
+                y+=42
+            ){
+
+                ctx.beginPath();
+
+                ctx.arc(
+                    x,
+                    y,
+                    2,
+                    0,
+                    Math.PI*2
+                );
+
+                ctx.fill();
+            }
+        }
+    }
+
+
+    /* VINTAGE */
+
+    else if(
+        paperId==="paper-vintage"
+    ){
+
+        ctx.strokeStyle=
+            "rgba(117,84,42,.30)";
+
+        ctx.lineWidth=2;
+
+        for(
+            let y=95;
+            y<H-70;
+            y+=55
+        ){
+
+            ctx.beginPath();
+
+            ctx.moveTo(
+                80,
+                y
+            );
+
+            ctx.lineTo(
+                W-80,
+                y
+            );
+
+            ctx.stroke();
+        }
+
+        drawMargin(
+            ctx,
+            "#b45309",
+            140
+        );
+    }
+
+
+    /* DARK */
+
+    else if(
+        paperId==="paper-dark"
+    ){
+
+        ctx.strokeStyle=
+            "rgba(0,234,255,.25)";
+
+        ctx.lineWidth=2;
+
+        for(
+            let y=100;
+            y<H-70;
+            y+=60
+        ){
+
+            ctx.beginPath();
+
+            ctx.moveTo(
+                80,
+                y
+            );
+
+            ctx.lineTo(
+                W-80,
+                y
+            );
+
+            ctx.stroke();
+        }
+
+        drawMargin(
+            ctx,
+            "#ef4444",
+            150
+        );
+
+        ctx.strokeStyle=
+            "rgba(0,234,255,.30)";
+
+        ctx.lineWidth=5;
+
+        ctx.strokeRect(
+            25,
+            25,
+            W-50,
+            H-50
+        );
+    }
+
+
+    /* ROYAL */
+
+    else if(
+        paperId==="paper-royal"
+    ){
+
+        ctx.strokeStyle=
+            "rgba(126,34,206,.25)";
+
+        ctx.lineWidth=2;
+
+        for(
+            let y=100;
+            y<H-70;
+            y+=62
+        ){
+
+            ctx.beginPath();
+
+            ctx.moveTo(
+                80,
+                y
+            );
+
+            ctx.lineTo(
+                W-80,
+                y
+            );
+
+            ctx.stroke();
+        }
+
+        ctx.strokeStyle=
+            "rgba(126,34,206,.35)";
+
+        ctx.lineWidth=5;
+
+        ctx.strokeRect(
+            35,
+            35,
+            W-70,
+            H-70
+        );
+    }
+
+
+    /* LEGAL */
+
+    else if(
+        paperId==="paper-legal"
+    ){
+
+        ctx.strokeStyle="#c7d2df";
+
+        ctx.lineWidth=2;
+
+        for(
+            let y=105;
+            y<H-70;
+            y+=70
+        ){
+
+            ctx.beginPath();
+
+            ctx.moveTo(
+                80,
+                y
+            );
+
+            ctx.lineTo(
+                W-80,
+                y
+            );
+
+            ctx.stroke();
+        }
+
+        drawMargin(
+            ctx,
+            "#ef4444",
+            175
+        );
+    }
+
+
+    /* MINIMAL */
+
+    else{
+
+        ctx.strokeStyle="#cbd5e1";
+
+        ctx.lineWidth=2;
+
+        for(
+            let y=180;
+            y<H-100;
+            y+=80
+        ){
+
+            ctx.beginPath();
+
+            ctx.moveTo(
+                100,
+                y
+            );
+
+            ctx.lineTo(
+                W-100,
+                y
+            );
+
+            ctx.stroke();
+        }
+    }
+
+
+    /* =====================================================
+       TEXT
+    ===================================================== */
+
+    const text =
+        textInput.value.trim()
+        ||
+        "یہاں اپنا text لکھیں۔";
+
+
+    let textColor="#172033";
+
+    let font=
+        "600 48px Arial";
+
+
+    if(
+        paperId==="paper-double"
+    ){
+
+        textColor="#403525";
+
+        font=
+            "600 45px Georgia";
+    }
+
+
+    if(
+        paperId==="paper-blue"
+    ){
+
+        textColor="#164e8a";
+
+        font=
+            "600 47px Georgia";
+    }
+
+
+    if(
+        paperId==="paper-college"
+    ){
+
+        textColor="#26364a";
+
+        font=
+            "500 44px Arial";
+    }
+
+
+    if(
+        paperId==="paper-vintage"
+    ){
+
+        textColor="#593d20";
+
+        font=
+            "600 44px Georgia";
+    }
+
+
+    if(
+        paperId==="paper-dark"
+    ){
+
+        textColor="#dffcff";
+
+        font=
+            "600 47px Arial";
+
+        ctx.shadowColor=
+            "rgba(0,234,255,.4)";
+
+        ctx.shadowBlur=8;
+    }
+
+
+    if(
+        paperId==="paper-royal"
+    ){
+
+        textColor="#581c87";
+
+        font=
+            "600 47px Georgia";
+    }
+
+
+    ctx.font=font;
+
+    ctx.fillStyle=textColor;
+
+    ctx.textAlign="left";
+
+    ctx.textBaseline="middle";
+
+
+    /* =====================================================
+       WRAP TEXT
+    ===================================================== */
+
+    const maxWidth=
+        W-280;
+
+    const lineHeight=65;
+
+    let lines=[];
+
+
+    const paragraphs =
+        text.split("\n");
+
+
+    paragraphs.forEach(
+        paragraph=>{
+
+            if(
+                paragraph.trim()===""
+            ){
+
+                lines.push("");
+
+                return;
+            }
+
+
+            let current="";
+
+
+            paragraph
+            .split(/\s+/)
+            .forEach(
+                word=>{
+
+                    const test =
+                        current
+                        ? current+" "+word
+                        : word;
+
+
+                    if(
+                        ctx.measureText(test)
+                        .width
+                        >
+                        maxWidth
+                        &&
+                        current
+                    ){
+
+                        lines.push(
+                            current
+                        );
+
+                        current=word;
+
+                    }else{
+
+                        current=test;
+
+                    }
+
+                }
+            );
+
+
+            if(current){
+
+                lines.push(
+                    current
+                );
+
+            }
+
+        }
+    );
+
+
+    /* =====================================================
+       TEXT START
+    ===================================================== */
+
+    let startX=170;
+
+    let startY=115;
+
+
+    /*
+       ہر لائن کو مستقل فاصلے پر
+       سیدھا رکھا جاتا ہے۔
+    */
+
+    lines.forEach(
+        line=>{
+
+            ctx.fillText(
+                line,
+                startX,
+                startY
+            );
+
+            startY+=lineHeight;
+
+        }
+    );
+
+
+    ctx.shadowBlur=0;
+
+
+    return canvas;
+}
+
+
+/* =========================================================
+   MARGIN
+========================================================= */
+
+function drawMargin(
+    ctx,
+    color,
+    x
+){
+
+    ctx.strokeStyle=color;
+
+    ctx.lineWidth=3;
+
+    ctx.beginPath();
+
+    ctx.moveTo(
+        x,
+        0
+    );
+
+    ctx.lineTo(
+        x,
+        ctx.canvas.height
+    );
+
+    ctx.stroke();
+}
+
+
+/* =========================================================
+   DOWNLOAD
+========================================================= */
+
+function downloadPaper(
+    paperId,
+    name
+){
+
+    const canvas=
+        createCanvas(
+            paperId
+        );
+
+
+    canvas.toBlob(
+        blob=>{
+
+            if(!blob){
+
+                showToast(
+                    "❌ Image create failed"
+                );
+
+                return;
+            }
+
+
+            const url=
+                URL.createObjectURL(
+                    blob
+                );
+
+
+            const link=
+                document.createElement(
+                    "a"
+                );
+
+
+            link.href=url;
+
+
+            link.download=
+                "Ajmeer-Khan-Hacker-King-"+
+                name+
+                ".png";
+
+
+            document.body.appendChild(
+                link
+            );
+
+
+            link.click();
+
+
+            link.remove();
+
+
+            setTimeout(
+                ()=>{
+                    URL.revokeObjectURL(
+                        url
+                    );
+                },
+                2000
+            );
+
+
+            showToast(
+                "✅ "+name+
+                " downloaded"
+            );
+
+        },
+        "image/png"
+    );
+}
+
+
+/* =========================================================
+   SHARE
+========================================================= */
+
+async function sharePaper(
+    paperId,
+    name
+){
+
+    const canvas=
+        createCanvas(
+            paperId
+        );
+
+
+    canvas.toBlob(
+        async blob=>{
+
+            if(!blob){
+
+                showToast(
+                    "❌ Image create failed"
+                );
+
+                return;
+            }
+
+
+            const file=
+                new File(
+                    [blob],
+                    "Ajmeer-"+name+".png",
+                    {
+                        type:"image/png"
+                    }
+                );
+
+
+            if(
+                navigator.share &&
+                navigator.canShare &&
+                navigator.canShare({
+                    files:[file]
+                })
+            ){
+
+                try{
+
+                    await navigator.share({
+
+                        title:
+                            "Ajmeer Khan Hacker King",
+
+                        text:
+                            "Created with Ajmeer Khan Hacker King Paper Studio",
+
+                        files:[file]
+
+                    });
+
+                }catch(error){}
+
+                return;
+            }
+
+
+            if(
+                navigator.share
+            ){
+
+                try{
+
+                    await navigator.share({
+
+                        title:
+                            "Ajmeer Khan Hacker King",
+
+                        text:
+                            textInput.value
+
+                    });
+
+                }catch(error){}
+
+                return;
+            }
+
+
+            showToast(
+                "ℹ️ اس browser میں direct file sharing available نہیں"
+            );
+
+        },
+        "image/png"
+    );
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+let toastTimer;
+
+function showToast(
+    message
+){
+
+    const toast=
+        document.getElementById(
+            "toast"
+        );
+
+
+    toast.textContent=
+        message;
+
+
+    toast.classList.add(
+        "show"
+    );
+
+
+    clearTimeout(
+        toastTimer
+    );
+
+
+    toastTimer=
+        setTimeout(
+            ()=>{
+                toast.classList.remove(
+                    "show"
+                );
+            },
+            2500
+        );
+}
+
+</script>
+
+</body>
+</html>
